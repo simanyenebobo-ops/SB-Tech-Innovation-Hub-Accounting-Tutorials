@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SB Tech Innovation Hub — accounting tutorials, digital learning resources and academic support with Ms B.">
+  <title>SB Tech Innovation Hub | Accounting Tutorials</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Shared icon sprite (inline, no external icon CDN needed) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="SB Tech Innovation Hub home">
+      <img src="assets/logo.png" alt="SB Tech Innovation Hub logo" class="brand-logo">
+      <span class="brand-copy"><strong>SB Tech Innovation Hub</strong><small>Accounting Tutorials</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
+      <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+    <nav class="main-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#top" class="active">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#how">How It Works</a>
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#resources">Resources</a>
+      <a href="#apply">Apply</a>
+      <a href="#connect" class="nav-cta">Connect</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"><span class="ring ring-1"></span><span class="ring ring-2"></span><span class="dots"></span></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="eyebrow">Accounting, made understandable</p>
+        <h1>Master the logic<br><span>behind the numbers.</span></h1>
+        <p class="hero-tagline">Stop memorising. Start understanding. Apply with confidence.</p>
+        <p class="hero-description">A personalised accounting learning experience for people who want to learn, get assistance or develop their accounting knowledge.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#services">Explore Tutoring <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#resources">Learning Resources</a>
+        </div>
+      </div>
+      <div class="hero-tiles" aria-hidden="true">
+        <div class="tile"><svg class="ic"><use href="#i-users"/></svg><strong>Private<br>tutoring</strong></div>
+        <div class="tile"><svg class="ic"><use href="#i-chart"/></svg><strong>Digital<br>learning</strong></div>
+        <div class="tile"><svg class="ic"><use href="#i-layers"/></svg><strong>Study<br>resources</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Learn with purpose</p>
+        <h2>What I offer</h2>
+        <p>Three ways to learn accounting with me.</p>
+      </header>
+      <div class="offer-grid">
+        <article class="card offer">
+          <span class="badge"><svg class="ic"><use href="#i-users"/></svg></span>
+          <span class="num">01</span>
+          <h3>Private Accounting Tutoring</h3>
+          <p>Personalised sessions, teaching aids and guided practice to strengthen your accounting abilities.</p>
+        </article>
+        <article class="card offer">
+          <span class="badge"><svg class="ic"><use href="#i-book"/></svg></span>
+          <span class="num">02</span>
+          <h3>Accounting Learning Resources</h3>
+          <p>Detailed notes, practice questions and digital learning resources you can work through at your own pace.</p>
+        </article>
+        <article class="card offer">
+          <span class="badge"><svg class="ic"><use href="#i-cap"/></svg></span>
+          <span class="num">03</span>
+          <h3>Academic Support</h3>
+          <p>Structured learning assistance, assessments and study support to help you build confidence and academic success.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / WHY -->
+  <section class="section tint" id="about">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">The SB Tech approach</p>
+        <h2>Why SB Tech Innovation Hub<br>Accounting Tutorials?</h2>
+      </header>
+      <ul class="benefits">
+        <li><svg class="ic"><use href="#i-check"/></svg><span>Personalised teaching</span></li>
+        <li><svg class="ic"><use href="#i-check"/></svg><span>Simplified explanations</span></li>
+        <li><svg class="ic"><use href="#i-check"/></svg><span>Diagnostic assessments</span></li>
+        <li><svg class="ic"><use href="#i-check"/></svg><span>Guided learning</span></li>
+        <li><svg class="ic"><use href="#i-check"/></svg><span>Practical learning</span></li>
+        <li><svg class="ic"><use href="#i-check"/></svg><span>Academic support</span></li>
+      </ul>
+      <blockquote class="pull-quote">
+        Accounting is not simply about memorising rules.<br>
+        It is about understanding how things work.<br>
+        Let's build confidence through meaningful learning.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- TUTOR -->
+  <section class="section tutor" id="tutor">
+    <div class="container tutor-grid">
+      <figure class="tutor-photo">
+        <img src="assets/tutor-avatar.png" alt="Illustrated portrait of Ms B, your accounting tutor" width="1254" height="1254" loading="lazy">
+      </figure>
+      <div class="tutor-copy">
+        <p class="eyebrow">Meet your tutor</p>
+        <h2>Ms B</h2>
+        <p class="role">Founder of SB Tech Innovation Hub</p>
+        <h3>A little about me</h3>
+        <p>Welcome! I'm Ms B, and I'm passionate about making accounting easier to understand. My goal is to create a supportive learning space where students can ask questions, build confidence and strengthen their skills.</p>
+        <h3>What I've learned as a tutor</h3>
+        <p>Everyone learns differently. With clear explanations, practical examples and consistent practice, difficult concepts become easier to understand. I want every learner to feel supported throughout their learning journey.</p>
+        <blockquote class="mini-quote">“I don't just want you to know how to answer an accounting question. I want you to understand why you are answering it that way.”</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section tint" id="how">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">A clear path to progress</p>
+        <h2>Your accounting learning journey</h2>
+        <p>Seven practical steps to help you move forward.</p>
+      </header>
+      <ol class="steps">
+        <li class="step"><span class="step-num">1</span><h3>Initial Enquiry</h3><p>Tell me about your goals, subject and the support you need.</p></li>
+        <li class="step"><span class="step-num">2</span><h3>Getting to Know You</h3><p>We discuss your current level, challenges and learning preferences.</p></li>
+        <li class="step"><span class="step-num">3</span><h3>Course Alignment</h3><p>Identify the topics and outcomes that matter most to you.</p></li>
+        <li class="step"><span class="step-num">4</span><h3>Assessment</h3><p>Understand your strengths and the areas that need more attention.</p></li>
+        <li class="step"><span class="step-num">5</span><h3>Study Planning</h3><p>Build a learning plan that fits your goals and schedule.</p></li>
+        <li class="step"><span class="step-num">6</span><h3>Guided Practice</h3><p>Work through examples and practise applying concepts.</p></li>
+        <li class="step"><span class="step-num">7</span><h3>Progress Review</h3><p>Review your progress and decide what to focus on next.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="section" id="packages">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Flexible learning options</p>
+        <h2>Choose your accounting learning package</h2>
+        <p>Pick the support that suits your learning goals.</p>
+      </header>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="price-top"><span class="tag-label">Monthly</span><p class="price">R660<small> / month</small></p></div>
+          <div class="price-body">
+            <h3>Monthly Accounting Tutoring</h3>
+            <p class="muted">Ideal for steady, ongoing support.</p>
+            <ul class="checklist"><li>Weekly study support</li><li>Personalised explanations</li><li>Practice activities</li><li>Progress check-ins</li><li>Study resources</li></ul>
+            <div class="price-actions">
+              <button class="btn btn-outline-dark choose-package" data-package="Monthly Accounting Tutoring — R660/month">Learn more</button>
+              <a class="btn btn-primary" href="#apply">Get started</a>
+            </div>
+          </div>
+        </article>
+        <article class="price-card">
+          <div class="price-top"><span class="tag-label">Weekly</span><p class="price">R215<small> / week</small></p></div>
+          <div class="price-body">
+            <h3>Weekly Accounting Tutoring</h3>
+            <p class="muted">Focused support for specific topics and learning needs.</p>
+            <ul class="checklist"><li>Topic-focused sessions</li><li>Course alignment</li><li>Guided examples</li><li>Question practice</li></ul>
+            <div class="price-actions">
+              <button class="btn btn-outline-dark choose-package" data-package="Weekly Accounting Tutoring — R215/week">Learn more</button>
+              <a class="btn btn-primary" href="#apply">Get started</a>
+            </div>
+          </div>
+        </article>
+        <article class="price-card">
+          <div class="price-top"><span class="tag-label">2 weeks</span><p class="price">R450<small> / 2 weeks</small></p></div>
+          <div class="price-body">
+            <h3>Emergency Test &amp; Exam Preparation</h3>
+            <p class="muted">Focused preparation for upcoming assessments and examinations.</p>
+            <ul class="checklist"><li>Revision planning</li><li>Practice questions</li><li>Concept clarification</li><li>Exam preparation</li></ul>
+            <div class="price-actions">
+              <button class="btn btn-outline-dark choose-package" data-package="Emergency Test &amp; Exam Preparation — R450/2 weeks">Learn more</button>
+              <a class="btn btn-primary" href="#apply">Get started</a>
+            </div>
+          </div>
+        </article>
+        <article class="price-card">
+          <div class="price-top"><span class="tag-label">Per task</span><p class="price">R150<small> / task</small></p></div>
+          <div class="price-body">
+            <h3>Assignment, Quiz &amp; Tutorial Assistance</h3>
+            <p class="muted">Targeted support to help you understand and work through challenging material.</p>
+            <div class="price-actions">
+              <button class="btn btn-outline-dark choose-package" data-package="Assignment, Quiz &amp; Tutorial Assistance — R150/task">Learn more</button>
+              <a class="btn btn-primary" href="#apply">Get started</a>
+            </div>
+          </div>
+        </article>
+        <article class="price-card">
+          <div class="price-top"><span class="tag-label">Per topic</span><p class="price">R165<small> / topic</small></p></div>
+          <div class="price-body">
+            <h3>Tailored Study Notes</h3>
+            <p class="muted">Custom study materials for your academic level and learning style.</p>
+            <ul class="checklist"><li>Detailed topic notes</li><li>Simplified explanations</li><li>Step-by-step procedures</li><li>Worked examples &amp; practice Q&amp;As</li></ul>
+            <div class="price-actions">
+              <button class="btn btn-outline-dark choose-package" data-package="Tailored Study Notes — R165/topic">Learn more</button>
+              <a class="btn btn-primary" href="#apply">Get started</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="fine-print">Prices are subject to confirmation. Confirm availability and final terms before payment.</p>
+    </div>
+  </section>
+
+  <!-- LEARNING LIBRARY -->
+  <section class="section tint" id="resources">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Learn anytime, anywhere</p>
+        <h2>Explore the accounting learning library</h2>
+      </header>
+      <div class="library-grid">
+        <a class="card resource" href="resources/diagnostic-quiz.html">
+          <span class="badge"><svg class="ic"><use href="#i-clipboard"/></svg></span>
+          <h3>Interactive Diagnostic Quiz</h3>
+          <p>Find out where your strengths and gaps are before you study.</p>
+          <span class="card-link">Try the quiz <svg class="ic"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="card resource" href="resources/study-notes.html">
+          <span class="badge"><svg class="ic"><use href="#i-file"/></svg></span>
+          <h3>Detailed Study Notes</h3>
+          <p>Companies accounting, explained step by step with worked examples.</p>
+          <span class="card-link">Open study notes <svg class="ic"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="card resource" href="resources/practice-exam.html">
+          <span class="badge"><svg class="ic"><use href="#i-edit"/></svg></span>
+          <h3>Practice Questions</h3>
+          <p>Cash flow practical examination to test your understanding under exam conditions.</p>
+          <span class="card-link">Start practising <svg class="ic"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="card resource" href="resources/interactive-study-guide.html">
+          <span class="badge"><svg class="ic"><use href="#i-folder"/></svg></span>
+          <h3>Interactive Study Guide</h3>
+          <p>A comprehensive companies accounting guide you can navigate topic by topic.</p>
+          <span class="card-link">Open the guide <svg class="ic"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY -->
+  <section class="section apply" id="apply">
+    <div class="container">
+      <header class="section-head light">
+        <p class="eyebrow">Take the next step</p>
+        <h2>Start your accounting learning journey</h2>
+      </header>
+      <div class="apply-grid">
+        <div class="panel">
+          <h3>Information to provide</h3>
+          <ul class="checklist">
+            <li>Full name</li><li>Current level</li><li>Current assessment</li>
+            <li>Career or learning goals</li><li>Learning preferences</li><li>Communication details</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>What happens next</h3>
+          <ol class="next-steps">
+            <li>Application received</li><li>Tutor reviews your enquiry</li>
+            <li>Initial assessment</li><li>Tutoring plan</li><li>Begin learning</li>
+          </ol>
+          <a class="btn btn-light" href="#connect">Apply for accounting tutoring <svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section class="section" id="connect">
+    <div class="container connect-grid">
+      <div class="connect-intro">
+        <p class="eyebrow">Let's connect</p>
+        <h2>Stay connected</h2>
+        <p class="muted">Have a question? Send an enquiry and I'll be in touch.</p>
+        <div class="socials">
+          <a href="https://wa.me/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-message"/></svg> WhatsApp</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-camera"/></svg> Instagram</a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener"><span class="fb" aria-hidden="true">f</span> Facebook</a>
+        </div>
+      </div>
+      <form class="card contact-form" id="contactForm">
+        <label>Your name
+          <input name="name" required placeholder="Full name" autocomplete="name">
+        </label>
+        <label>Email address
+          <input type="email" name="email" required placeholder="you@example.com" autocomplete="email">
+        </label>
+        <label>What would you like help with?
+          <select name="interest">
+            <option>Private tutoring</option>
+            <option>Learning resources</option>
+            <option>Academic support</option>
+            <option>General enquiry</option>
+          </select>
+        </label>
+        <label>Message
+          <textarea name="message" rows="4" required placeholder="Tell me a little about what you need..."></textarea>
+        </label>
+        <button class="btn btn-primary btn-block" type="submit">Prepare enquiry</button>
+        <p class="form-note" id="formNote" aria-live="polite">This form prepares an email in your email app so you can send it to Ms B.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="assets/logo.png" alt="" class="footer-logo">
+      <div><strong>SB Tech Innovation Hub</strong><small>Accounting Tutorials</small></div>
+    </div>
+    <p class="footer-tag">Helping students understand accounting, one concept at a time.<br><em>Imagine. Learn. Grow.</em></p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#about">About Me</a>
+      <a href="#how">How It Works</a>
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#resources">Resources</a>
+    </nav>
+  </div>
+  <div class="container copyright">© <span id="year"></span> SB Tech Innovation Hub. All rights reserved.</div>
+</footer>
+
+<!-- Package details modal -->
+<div class="modal" id="packageModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <p class="eyebrow">Learning package</p>
+    <h2 id="modalTitle">Package details</h2>
+    <p class="muted">Let's talk about your learning goals and confirm the package details, schedule and availability.</p>
+    <a class="btn btn-primary modal-apply" href="#connect">Enquire about this package</a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

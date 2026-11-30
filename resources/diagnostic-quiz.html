@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accounting Diagnostic Quiz 2</title>
+<style>
+  :root {
+    --bg: #f7f7f8;
+    --surface-1: #ffffff;
+    --surface-2: #ffffff;
+    --border: #e2e2e6;
+    --border-accent: #4f6bfe;
+    --border-success: #1f9d55;
+    --border-danger: #e0453c;
+    --text-primary: #16161a;
+    --text-secondary: #6b6b76;
+    --text-muted: #9a9aa3;
+    --fill-accent: #4f6bfe;
+    --on-accent: #ffffff;
+    --bg-accent: #eef1ff;
+    --text-accent: #33408f;
+    --bg-success: #e8f8ee;
+    --text-success: #157a3d;
+    --bg-danger: #fdeceb;
+    --text-danger: #b8362d;
+    --timer-warn: #e0453c;
+    --radius: 10px;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121214;
+      --surface-1: #1b1b1f;
+      --surface-2: #1f1f24;
+      --border: #2e2e34;
+      --text-primary: #f2f2f4;
+      --text-secondary: #a6a6b0;
+      --text-muted: #77777f;
+      --bg-accent: #1c2144;
+      --text-accent: #b7c1ff;
+      --bg-success: #123822;
+      --text-success: #6fe3a0;
+      --bg-danger: #3a1917;
+      --text-danger: #ff8a80;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121214;
+    --surface-1: #1b1b1f;
+    --surface-2: #1f1f24;
+    --border: #2e2e34;
+    --text-primary: #f2f2f4;
+    --text-secondary: #a6a6b0;
+    --text-muted: #77777f;
+    --bg-accent: #1c2144;
+    --text-accent: #b7c1ff;
+    --bg-success: #123822;
+    --text-success: #6fe3a0;
+    --bg-danger: #3a1917;
+    --text-danger: #ff8a80;
+  }
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+  * { box-sizing: border-box; }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 2rem;
+  }
+  .card {
+    background: var(--surface-1);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem;
+  }
+  h1 { font-size: 21px; font-weight: 600; margin: 0 0 0.4rem; }
+  p.sub { color: var(--text-secondary); font-size: 13.5px; margin: 0 0 1.25rem; }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .btn-primary {
+    width: 100%; padding: 13px; font-size: 15px; font-weight: 600;
+    background: var(--fill-accent); color: var(--on-accent);
+    border: none; border-radius: var(--radius);
+  }
+  .btn-secondary {
+    padding: 12px; font-size: 14px; font-weight: 500;
+    background: transparent; border: 0.5px solid var(--border);
+    border-radius: var(--radius); color: var(--text-primary);
+  }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .info-box {
+    background: var(--surface-2); border-radius: var(--radius);
+    padding: 0.9rem; margin-bottom: 1.25rem; font-size: 13px;
+    color: var(--text-secondary); line-height: 1.7;
+  }
+  .top-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.6rem; font-size: 13px; color: var(--text-secondary);
+  }
+  .timer {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700; font-size: 15px; color: var(--text-primary);
+    padding: 4px 10px; border-radius: 999px; background: var(--surface-2);
+    border: 0.5px solid var(--border);
+  }
+  .timer.warn { color: var(--timer-warn); border-color: var(--border-danger); }
+  .progress-track {
+    background: var(--surface-2); height: 6px; border-radius: 3px; overflow: hidden; margin-bottom: 1.25rem;
+  }
+  .progress-fill { height: 100%; background: var(--fill-accent); transition: width 0.25s; }
+  .qbox {
+    background: var(--surface-2); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 1.1rem; margin-bottom: 1.1rem;
+  }
+  .qmeta { font-size: 12px; color: var(--text-secondary); margin-bottom: 0.6rem; }
+  .qtext { font-size: 15.5px; font-weight: 600; line-height: 1.5; margin-bottom: 1rem; }
+  .opt {
+    display: flex; align-items: center; padding: 11px; border: 0.5px solid var(--border);
+    border-radius: var(--radius); cursor: pointer; font-size: 14px; margin-bottom: 9px;
+  }
+  .opt input { margin-right: 10px; width: 16px; height: 16px; }
+  .opt.selected { background: var(--bg-accent); border-color: var(--border-accent); }
+  .btn-row { display: flex; gap: 10px; }
+  .btn-row > * { flex: 1; }
+  .score-hero { text-align: center; margin-bottom: 1.25rem; }
+  .score-num { font-size: 44px; font-weight: 700; color: var(--fill-accent); }
+  .score-pct { font-size: 26px; font-weight: 600; color: var(--text-secondary); margin-top: 2px; }
+  .stat-row {
+    display: flex; justify-content: space-between; font-size: 13px; color: var(--text-secondary);
+    padding: 0.55rem 0; border-bottom: 0.5px solid var(--border);
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-row span:last-child { font-weight: 600; color: var(--text-primary); }
+  .feedback-box {
+    background: var(--bg-accent); color: var(--text-accent); border-radius: var(--radius);
+    padding: 1rem; margin: 1.1rem 0; font-size: 13.5px; line-height: 1.6;
+  }
+  .breakdown {
+    max-height: 320px; overflow-y: auto; background: var(--surface-2); border-radius: var(--radius);
+    padding: 0.5rem 0.9rem; margin-bottom: 1.1rem; border: 0.5px solid var(--border);
+  }
+  .brow { padding: 9px 0; border-bottom: 0.5px solid var(--border); font-size: 12.5px; }
+  .brow:last-child { border-bottom: none; }
+  .brow .verdict.ok { color: var(--text-success); }
+  .brow .verdict.no { color: var(--text-danger); }
+  .brow .line { color: var(--text-secondary); margin-top: 3px; }
+  .muted-note { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 0.4rem; }
+</style>
+</head>
+<body>
+<a href="../index.html" style="display:flex;align-items:center;gap:8px;font:600 13px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:10px 18px;background:#082b45;color:#fff;text-decoration:none">&larr; Back to SB Tech Innovation Hub</a>
+<div class="wrap">
+  <div id="startScreen" class="card">
+    <h1>Accounting Diagnostic Quiz</h1>
+    <p class="sub">30 marks &middot; 30 questions &middot; 40-minute timer</p>
+    <div class="info-box">
+      <div>&#9200; 40 minutes on the clock &mdash; the quiz auto-submits at 0:00</div>
+      <div>&#128221; 1 mark per question (30 marks total)</div>
+      <div>&#9989; No feedback shown mid-quiz &mdash; this is exam conditions</div>
+      <div>&#8592;&#8594; Move between questions freely until you submit or time runs out</div>
+      <div>&#128190; Download your questions + answers as a file at the end</div>
+    </div>
+    <button class="btn-primary" onclick="startQuiz()">Start Quiz</button>
+  </div>
+
+  <div id="quizScreen" class="card" style="display:none;">
+    <div class="top-row">
+      <span id="qProgress">Question 1 of 30</span>
+      <span class="timer" id="timerDisplay">40:00</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressBar" style="width:3.33%;"></div></div>
+    <div class="qbox" id="questionBox"></div>
+    <div class="btn-row">
+      <button id="backBtn" class="btn-secondary" onclick="prevQ()" style="display:none;">Back</button>
+      <button id="nextBtn" class="btn-primary" onclick="nextQ()">Continue</button>
+    </div>
+  </div>
+
+  <div id="resultsScreen" class="card" style="display:none;">
+    <div class="score-hero">
+      <div class="score-num" id="finalScore">0 / 30</div>
+      <div class="score-pct" id="finalPercent">0%</div>
+    </div>
+    <div class="info-box" style="margin-bottom:0;">
+      <div class="stat-row"><span>Marks achieved</span><span id="marksBox">0 / 30</span></div>
+      <div class="stat-row"><span>Time used</span><span id="timeUsedBox">0:00</span></div>
+      <div class="stat-row"><span>Questions answered</span><span id="answeredBox">0 / 30</span></div>
+      <div class="stat-row"><span>Ready to learn</span><span id="readyBox">Building foundation</span></div>
+    </div>
+    <div class="feedback-box" id="feedbackBox"></div>
+    <div class="breakdown" id="breakdownBox"></div>
+    <button class="btn-primary" id="downloadBtn" onclick="downloadResults()" style="margin-bottom:0.6rem;">Download questions &amp; answers</button>
+    <button class="btn-secondary" id="viewBtn" onclick="toggleViewText()" style="width:100%; margin-bottom:0.6rem;">View &amp; copy results as text</button>
+    <div class="muted-note" id="downloadNote"></div>
+    <div id="viewTextWrap" style="display:none; margin-top:0.8rem;">
+      <textarea id="viewText" readonly style="width:100%; min-height:220px; font-family: ui-monospace, Menlo, monospace; font-size:11.5px; padding:0.7rem; border-radius:var(--radius); border:0.5px solid var(--border); background:var(--surface-2); color:var(--text-primary); resize:vertical;"></textarea>
+      <button class="btn-secondary" style="width:100%; margin-top:0.5rem;" onclick="copyViewText()">Copy to clipboard</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const qs = [
+{q:"Which financial statement shows a business's financial position at a specific date?", opts:["Income Statement","Statement of Financial Position","Cash Flow Statement","Statement of Changes in Equity"], ans:1},
+{q:"A business buys inventory on credit. Which account is credited?", opts:["Inventory","Creditors","Bank","Cost of Sales"], ans:1},
+{q:"A business pays rent by EFT. The journal entry is:", opts:["Debit Rent Expense; Credit Bank","Debit Bank; Credit Rent Expense","Debit Rent Expense; Credit Creditors","Debit Bank; Credit Creditors"], ans:0},
+{q:"A debtor's account is written off as a bad debt. The entry is:", opts:["Debit Bank; Credit Debtors","Debit Bad Debts (Expense); Credit Debtors","Debit Debtors; Credit Bad Debts","Debit Bad Debts; Credit Bank"], ans:1},
+{q:"An increase in the provision for bad debts is recorded as:", opts:["Debit Provision for Bad Debts; Credit Bad Debts Adjustment (expense)","Debit Bad Debts Adjustment (expense); Credit Provision for Bad Debts","Debit Debtors; Credit Provision for Bad Debts","Debit Bank; Credit Provision for Bad Debts"], ans:1},
+{q:"VAT paid on a business purchase is recorded in which account?", opts:["VAT Output","VAT Input","Revenue","Creditors Control only, no VAT account"], ans:1},
+{q:"Under the FIFO inventory valuation method, ending inventory is valued at:", opts:["The oldest purchase prices","The most recent purchase prices","An average of all purchase prices","The selling price"], ans:1},
+{q:"The weighted average inventory method is used mainly to:", opts:["Maximise reported profit","Smooth out the effect of price fluctuations on cost of sales","Avoid recording any cost of sales","Match FIFO exactly"], ans:1},
+{q:"At year end, an expense incurred but not yet paid is adjusted as:", opts:["Debit Expense; Credit Accrued Expense (liability)","Debit Accrued Expense; Credit Expense","Debit Bank; Credit Expense","Debit Prepaid Expense; Credit Expense"], ans:0},
+{q:"At year end, an expense paid in advance is adjusted as:", opts:["Debit Expense; Credit Bank","Debit Prepaid Expense (asset); Credit Expense","Debit Expense; Credit Prepaid Expense","Debit Accrued Expense; Credit Expense"], ans:1},
+{q:"A cheque issued to a supplier but not yet reflected on the bank statement (an outstanding/unpresented cheque) means:", opts:["The bank statement balance is understated relative to the cash book","The bank statement balance is overstated relative to the cash book","The cash book balance is overstated","There is no difference between the two records"], ans:1},
+{q:"Which of these would appear as reconciling items on a bank reconciliation statement?", opts:["Outstanding deposits and unpresented cheques","Only bank charges","Only debtors' balances","Only the opening bank balance"], ans:0},
+{q:"Under the straight-line depreciation method, annual depreciation is calculated as:", opts:["Carrying value \u00d7 a fixed rate", "(Cost \u2212 Residual value) \u00f7 Useful life", "Cost \u00f7 Market value", "Accumulated depreciation \u00f7 Cost"], ans:1},
+{q:"Under the reducing (diminishing) balance method, depreciation is calculated as a fixed percentage of:", opts:["The asset's original cost, every year","The asset's carrying (book) value at the start of the year","The residual value","Total accumulated depreciation"], ans:1},
+{q:"Gross profit is calculated as:", opts:["Sales \u2212 Cost of Sales","Sales \u2212 Operating Expenses","Sales \u2212 Total Expenses","Cost of Sales \u2212 Sales"], ans:0},
+{q:"Net profit is calculated as:", opts:["Sales \u2212 Cost of Sales","Gross Profit + Other Income \u2212 Operating Expenses","Gross Profit \u2212 Sales","Total Assets \u2212 Total Liabilities"], ans:1},
+{q:"The current ratio is calculated as:", opts:["Current Assets \u00f7 Current Liabilities","Current Liabilities \u00f7 Current Assets","(Current Assets \u2212 Inventory) \u00f7 Current Liabilities","Total Assets \u00f7 Total Liabilities"], ans:0},
+{q:"The acid test (quick) ratio differs from the current ratio because it:", opts:["Includes inventory in current assets","Excludes inventory from current assets","Uses non-current assets instead","Ignores current liabilities"], ans:1},
+{q:"A high gearing (debt) ratio indicates that a company:", opts:["Relies mainly on equity financing","Relies heavily on borrowed funds relative to equity","Has no liabilities","Has excess cash reserves"], ans:1},
+{q:"Which of the following is a non-current liability?", opts:["Creditors control","Bank overdraft","A long-term loan repayable in 5 years","Accrued expenses"], ans:2},
+{q:"Which of the following is a current asset?", opts:["Land and buildings","Equipment","Trade debtors","A long-term investment"], ans:2},
+{q:"When the owner of a sole proprietorship takes inventory for personal use, this is recorded as:", opts:["Debit Purchases; Credit Drawings","Debit Drawings; Credit Purchases/Inventory","Debit Bank; Credit Drawings","Debit Inventory; Credit Sales"], ans:1},
+{q:"In a partnership, profit is distributed between partners according to:", opts:["Equal shares always, by law","The profit-sharing ratio set out in the partnership agreement","Whoever contributed the most capital takes it all","The order partners joined the business"], ans:1},
+{q:"Authorised share capital refers to:", opts:["The shares actually issued to shareholders","The maximum number of shares a company is permitted to issue","Shares the company has bought back","Only preference shares"], ans:1},
+{q:"Issued share capital refers to:", opts:["The maximum number of shares a company may ever issue","The shares that have actually been allotted to shareholders","Shares still available for future issue","Shares held by the underwriter only"], ans:1},
+{q:"An underwriting commission is paid to:", opts:["The shareholders who bought shares","An underwriter for guaranteeing to take up any unsold shares","SARS, as a form of tax","The company's auditors"], ans:1},
+{q:"Formation (preliminary) expenses incurred before a company starts trading are:", opts:["Expensed immediately in full","Capitalised as an asset and written off over time as profits are made","Deducted directly from share capital","Left out of the accounting records entirely"], ans:1},
+{q:"On the Statement of Cash Flows, the repayment of a long-term loan appears under:", opts:["Operating activities","Investing activities","Financing activities","It is not a cash flow item"], ans:2},
+{q:"On the Statement of Cash Flows, dividends paid to shareholders appear under:", opts:["Operating activities","Investing activities","Financing activities","Non-cash activities"], ans:2},
+{q:"The Statement of Changes in Equity mainly shows:", opts:["A list of the company's debtors and creditors","How equity balances (share capital, retained earnings) moved from opening to closing balance during the period","The company's cash position at year end","Only the depreciation charged during the year"], ans:1}
+];
+
+const TOTAL_TIME = 40 * 60; // seconds
+let curQ = 0, ans = {}, started = false, submitted = false, secondsLeft = TOTAL_TIME, timerId = null;
+
+function startQuiz() {
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'block';
+  started = true;
+  startTimer();
+  drawQ();
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerId = setInterval(() => {
+    secondsLeft--;
+    updateTimerDisplay();
+    if (secondsLeft <= 0) {
+      clearInterval(timerId);
+      secondsLeft = 0;
+      updateTimerDisplay();
+      finishQuiz(true);
+    }
+  }, 1000);
+}
+
+function fmtTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('timerDisplay');
+  if (!el) return;
+  el.textContent = fmtTime(secondsLeft);
+  el.classList.toggle('warn', secondsLeft <= 300);
+}
+
+function drawQ() {
+  const q = qs[curQ];
+  const num = curQ + 1;
+  document.getElementById('qProgress').textContent = `Question ${num} of 30`;
+  document.getElementById('progressBar').style.width = (num / 30 * 100) + '%';
+  document.getElementById('backBtn').style.display = curQ > 0 ? 'block' : 'none';
+  document.getElementById('nextBtn').textContent = curQ === 29 ? 'Submit Quiz' : 'Continue';
+
+  let html = `<div class="qmeta">Question ${num}</div><div class="qtext">${q.q}</div>`;
+  q.opts.forEach((o, i) => {
+    const sel = ans[curQ] === i;
+    html += `<label class="opt${sel ? ' selected' : ''}" onclick="setAns(${i})">
+      <input type="radio" name="a" value="${i}" ${sel ? 'checked' : ''}>
+      <span>${o}</span>
+    </label>`;
+  });
+  document.getElementById('questionBox').innerHTML = html;
+}
+
+function setAns(i) {
+  ans[curQ] = i;
+  drawQ();
+}
+
+function nextQ() {
+  if (curQ < 29) {
+    curQ++;
+    drawQ();
+  } else {
+    finishQuiz(false);
+  }
+}
+
+function prevQ() {
+  if (curQ > 0) {
+    curQ--;
+    drawQ();
+  }
+}
+
+function calcScore() {
+  let score = 0, answered = 0;
+  qs.forEach((q, i) => {
+    if (ans[i] !== undefined) {
+      answered++;
+      if (ans[i] === q.ans) score++;
+    }
+  });
+  return { score, answered };
+}
+
+function finishQuiz(timedOut) {
+  if (submitted) return;
+  submitted = true;
+  if (timerId) clearInterval(timerId);
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultsScreen').style.display = 'block';
+
+  const { score, answered } = calcScore();
+  const pct = Math.round(score / 30 * 100);
+  const timeUsed = TOTAL_TIME - secondsLeft;
+
+  document.getElementById('finalScore').textContent = score + ' / 30';
+  document.getElementById('finalPercent').textContent = pct + '%';
+  document.getElementById('marksBox').textContent = score + ' / 30';
+  document.getElementById('timeUsedBox').textContent = fmtTime(timeUsed) + (timedOut ? ' (time expired)' : '');
+  document.getElementById('answeredBox').textContent = answered + ' / 30';
+
+  let fb, lv;
+  if (pct >= 80) { fb = 'Excellent foundation. You understand these concepts very well \u2014 focus revision on the few you missed.'; lv = 'Very strong'; }
+  else if (pct >= 60) { fb = 'Good start. You understand some concepts solidly but need clarity on others \u2014 target the topics below.'; lv = 'Solid foundation'; }
+  else if (pct >= 40) { fb = 'You have some gaps but can close them quickly with focused, step-by-step practice on the topics you missed.'; lv = 'Developing'; }
+  else { fb = 'Many students start here. Prioritise the fundamentals below and expect rapid improvement with practice.'; lv = 'Foundation phase'; }
+  if (timedOut) fb += ' Note: time ran out before you finished, so some questions may be marked unanswered.';
+  document.getElementById('feedbackBox').textContent = fb;
+  document.getElementById('readyBox').textContent = lv;
+
+  let br = '';
+  qs.forEach((q, i) => {
+    const userAns = ans[i];
+    const ok = userAns === q.ans;
+    const selText = userAns !== undefined ? q.opts[userAns] : 'Not answered';
+    br += `<div class="brow">
+      <span class="verdict ${ok ? 'ok' : 'no'}">Q${i+1}: ${ok ? '\u2713 1 mark' : '\u2717 0 marks'}</span>
+      <div class="line">You: ${selText}</div>`;
+    if (!ok) br += `<div class="line">Correct: ${q.opts[q.ans]}</div>`;
+    br += '</div>';
+  });
+  document.getElementById('breakdownBox').innerHTML = br;
+}
+
+function buildReportText() {
+  const { score, answered } = calcScore();
+  const pct = Math.round(score / 30 * 100);
+  const timeUsed = TOTAL_TIME - secondsLeft;
+  let lines = [];
+  lines.push('ACCOUNTING DIAGNOSTIC QUIZ 2 \u2014 RESULTS');
+  lines.push('Score: ' + score + ' / 30 (' + pct + '%)');
+  lines.push('Questions answered: ' + answered + ' / 30');
+  lines.push('Time used: ' + fmtTime(timeUsed) + ' of 40:00');
+  lines.push('');
+  lines.push('='.repeat(60));
+  lines.push('');
+  qs.forEach((q, i) => {
+    const userAns = ans[i];
+    const ok = userAns === q.ans;
+    lines.push('Q' + (i + 1) + '. ' + q.q);
+    q.opts.forEach((o, j) => {
+      const letter = String.fromCharCode(65 + j);
+      lines.push('   (' + letter + ') ' + o);
+    });
+    lines.push('   Your answer: ' + (userAns !== undefined ? q.opts[userAns] : 'Not answered'));
+    lines.push('   Correct answer: ' + q.opts[q.ans]);
+    lines.push('   Result: ' + (ok ? 'Correct (1 mark)' : '0 marks'));
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+
+function toggleViewText() {
+  const wrap = document.getElementById('viewTextWrap');
+  const btn = document.getElementById('viewBtn');
+  const showing = wrap.style.display !== 'none';
+  if (showing) {
+    wrap.style.display = 'none';
+    btn.textContent = 'View & copy results as text';
+  } else {
+    document.getElementById('viewText').value = buildReportText();
+    wrap.style.display = 'block';
+    btn.textContent = 'Hide results text';
+  }
+}
+
+async function copyViewText() {
+  const ta = document.getElementById('viewText');
+  const note = document.getElementById('downloadNote');
+  ta.focus();
+  ta.select();
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(ta.value);
+    } else {
+      document.execCommand('copy');
+    }
+    note.textContent = 'Copied \u2014 paste it into a doc, email, or WhatsApp to save it.';
+  } catch (err) {
+    note.textContent = 'Couldn\u2019t copy automatically \u2014 the text is selected above, so use Ctrl/Cmd+C.';
+  }
+}
+
+async function downloadResults() {
+  const note = document.getElementById('downloadNote');
+  const content = buildReportText();
+  const filename = 'accounting-quiz-2-results.txt';
+
+  const downloads = (window.claude && typeof window.claude.use === 'function')
+    ? await window.claude.use('downloads')
+    : null;
+
+  if (!downloads) {
+    note.textContent = 'Downloading isn\u2019t available in this view \u2014 try opening the published page directly.';
+    return;
+  }
+
+  try {
+    const result = await downloads.save({ filename, data: content });
+    note.textContent = result.status === 'saved' ? 'Saved.' : 'Sent to your chosen destination.';
+  } catch (err) {
+    if (err && err.code === 'declined') {
+      note.textContent = '';
+    } else {
+      note.textContent = 'Could not save the file (' + (err && err.code ? err.code : 'error') + '). Try again.';
+    }
+  }
+}
+</script>
+</body>
+</html>
